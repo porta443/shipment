@@ -4,7 +4,7 @@ The fork builds against the versions in the workspace catalog (`pnpm-workspace.y
 
 |                | Version                                          | Notes                                                                                                  |
 | -------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
-| Payload        | `4.0.0-beta.6`                                   | Peer range `>=4.0.0-beta.6 <5.0.0`. Payload 3 and Next.js are not supported (the adapter was dropped). |
+| Payload        | `4.0.0-beta.12`                                  | Peer range `>=4.0.0-beta.12 <5.0.0`. Payload 3 and Next.js are not supported (the adapter was dropped). |
 | TanStack Start | `@tanstack/react-start` / `react-router` catalog | One copy for the app and the adapter: two copies lose the router context.                              |
 | Lexical        | `0.53.0`                                         | Exactly what `@payloadcms/richtext-lexical` depends on; bump it with Payload.                          |
 | React          | `19.3.x`                                         | Peer `^19.0.0`.                                                                                        |

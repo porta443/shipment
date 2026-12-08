@@ -324,7 +324,7 @@ The databases (`shipment-forms`, `shipment-forms-staging`) exist and their ids a
 ### Current limitations
 
 - No cropping or focal points on Workers (no `sharp`); resizing goes through Cloudflare Images (see [Images](#images)).
-- Payload is patched (`patches/` at the repo root) to hash passwords with 100,000 PBKDF2 iterations instead of 600,000, because deployed Workers reject anything higher. Without the patch, every admin login fails as "incorrect password" on a deployed Worker, even though it works in `pnpm dev` and `pnpm preview`. A hash made by unpatched Payload only verifies under Node. To fix one, set that password again through the Local API in a `pnpm web payload run` script with `PAYLOAD_MIGRATE_REMOTE=true`, which writes a new 100k hash to the remote database.
+- `payload.config.ts` sets `auth.passwordHashIterations: 100000` instead of Payload's default 600,000, because deployed Workers reject anything higher. Without it, every admin login fails as "incorrect password" on a deployed Worker, even though it works in `pnpm dev` and `pnpm preview`. A hash made with 600,000 iterations (prefix `pbkdf2-sha256-v1:`) only verifies under Node. To fix one, set that password again through the Local API in a `pnpm web payload run` script with `PAYLOAD_MIGRATE_REMOTE=true`, which writes a new 100k hash to the remote database.
 - GraphQL on Workers isn't guaranteed to work yet; the REST and Local APIs are.
 
 ## Questions

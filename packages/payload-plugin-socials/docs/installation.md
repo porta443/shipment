@@ -25,7 +25,7 @@ By the end of this guide you will have:
 
 ## Prerequisites
 
-- Payload CMS `>=4.0.0-beta.6` on Node.js `>=22.12.0` or Cloudflare Workers (`nodejs_compat`; see the README's Cloudflare Workers section).
+- Payload CMS `>=4.0.0-beta.12` on Node.js `>=22.12.0` or Cloudflare Workers (`nodejs_compat`; see the README's Cloudflare Workers section).
 - A deployment capable of running Payload Jobs, or an HTTPS deployment reachable by an external scheduler. A permanently running web process is not required when the scheduler endpoint drains jobs inline.
 - A database you run migrations against.
 - Developer credentials for the platforms you want:

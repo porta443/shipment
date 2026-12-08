@@ -4,7 +4,7 @@ Multi-platform organic social publishing for [Payload CMS](https://payloadcms.co
 
 Shipment's fork of [`payload-plugin-socials`](https://github.com/ContiDigital/payload-plugin-socials) 0.11.1 by Conti Digital (MIT), which targets Payload 3 + Next.js. Forked from upstream `b2ee260` (2026-10-23): diff against that commit to see what changed, or to pick up upstream fixes. This fork:
 
-- **Requires Payload 4** (`4.0.0-beta.6`, from the workspace catalog) and has **no Next.js dependency**. The `/admin/socials` view renders through `DefaultTemplate` from `@payloadcms/ui/rsc` and redirects with Payload's `server.redirect()`, so it works under any Payload 4 adapter (the Shipment app uses TanStack Start).
+- **Requires Payload 4** (`4.0.0-beta.12`, from the workspace catalog) and has **no Next.js dependency**. The `/admin/socials` view renders through `DefaultTemplate` from `@payloadcms/ui/rsc` and redirects with Payload's `server.redirect()`, so it works under any Payload 4 adapter (the Shipment app uses TanStack Start).
 - **Opts out of Payload 4's default versioning** on `social-posts`, `social-templates` and the `socials-connections` global. Versions of the global would keep every superseded encrypted token; `social-posts` rows are rewritten on each status change.
 - **Passes `overrideAccess: true` to `payload.jobs.queue` / `run` / `cancelByID`.** Payload 4's Local API no longer bypasses access, and the default jobs access requires a logged-in user, which cron sweeps, the internal scheduler endpoints and follow-up publishes don't have. The plugin's own `authorize` and internal API key still gate every route. (Every collection and global call already passed `overrideAccess` explicitly.)
 - **Runs on Cloudflare Workers** (`nodejs_compat`): see [Cloudflare Workers](#cloudflare-workers).
@@ -41,7 +41,7 @@ The host supplies source resolvers, authorization, credentials, the encryption k
 
 ## Requirements
 
-- Payload CMS `>=4.0.0-beta.6 <5`
+- Payload CMS `>=4.0.0-beta.12 <5`
 - Node.js `>=22.12.0`, or Cloudflare Workers with `nodejs_compat`
 - React and React DOM `^19.0.0` for Payload admin surfaces
 - `sharp` only when `assets.autoConvert` is enabled (Node only)
