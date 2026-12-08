@@ -98,8 +98,8 @@
   "author": "ConsilioWEB <contact@consilioweb.fr> (https://consilioweb.fr)",
   "license": "MIT",
   "peerDependencies": {
-    "@payloadcms/ui": ">=4.0.0-beta.6 <5.0.0",
-    "payload": ">=4.0.0-beta.6 <5.0.0",
+    "@payloadcms/ui": ">=4.0.0-beta.12 <5.0.0",
+    "payload": ">=4.0.0-beta.12 <5.0.0",
     "react": "^19.0.0"
   },
   "peerDependenciesMeta": {
@@ -111,7 +111,7 @@
     }
   },
   "engines": {
-    "node": ">=22.12.0"
+    "node": "^24.22.3 || >=26.13.1"
   },
   "devDependencies": {
     "@payloadcms/ui": "catalog:",

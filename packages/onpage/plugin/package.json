@@ -32,9 +32,9 @@
     "@shipment/onpage-core": "workspace:*"
   },
   "peerDependencies": {
-    "payload": ">=4.0.0-beta.6 <5.0.0",
-    "@payloadcms/ui": ">=4.0.0-beta.6 <5.0.0",
-    "@payloadcms/translations": ">=4.0.0-beta.6 <5.0.0",
+    "payload": ">=4.0.0-beta.12 <5.0.0",
+    "@payloadcms/ui": ">=4.0.0-beta.12 <5.0.0",
+    "@payloadcms/translations": ">=4.0.0-beta.12 <5.0.0",
     "react": "^19.0.0"
   },
   "devDependencies": {

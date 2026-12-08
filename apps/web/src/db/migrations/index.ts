@@ -1,21 +1,23 @@
-import * as migration_20261030_133707_initial from './20261030_133707_initial';
-import * as migration_20261030_144237_mcp_api_keys from './20261030_144237_mcp_api_keys';
-import * as migration_20261030_153303_pages from './20261030_153303_pages';
-import * as migration_20261030_153857_header_footer from './20261030_153857_header_footer';
-import * as migration_20261103_110003_seo_analyzer from './20261103_110003_seo_analyzer';
-import * as migration_20261103_162036_seo_breadcrumb_home_label from './20261103_162036_seo_breadcrumb_home_label';
-import * as migration_20261103_201707_seo_jobs from './20261103_201707_seo_jobs';
-import * as migration_20261105_163314_page_blocks from './20261105_163314_page_blocks';
-import * as migration_20261106_025216_seo_noindex from './20261106_025216_seo_noindex';
-import * as migration_20261106_083840_socials from './20261106_083840_socials';
-import * as migration_20261106_092406_ab from './20261106_092406_ab';
-import * as migration_20261106_110114_ab_ended_runs from './20261106_110114_ab_ended_runs';
-import * as migration_20261106_193957_fk_on_delete from './20261106_193957_fk_on_delete';
-import * as migration_20261107_001439_mcp_oauth from './20261107_001439_mcp_oauth';
-import * as migration_20261108_104515_cookie_consent from './20261108_104515_cookie_consent';
-import * as migration_20261108_114554_posts from './20261108_114554_posts';
-import * as migration_20261108_121955_localized_content from './20261108_121955_localized_content';
-import * as migration_20261113_132003_user_roles from './20261113_132003_user_roles';
+import * as migration_20261030_133707_initial from './20261030_133707_initial'
+import * as migration_20261030_144237_mcp_api_keys from './20261030_144237_mcp_api_keys'
+import * as migration_20261030_153303_pages from './20261030_153303_pages'
+import * as migration_20261030_153857_header_footer from './20261030_153857_header_footer'
+import * as migration_20261103_110003_seo_analyzer from './20261103_110003_seo_analyzer'
+import * as migration_20261103_162036_seo_breadcrumb_home_label from './20261103_162036_seo_breadcrumb_home_label'
+import * as migration_20261103_201707_seo_jobs from './20261103_201707_seo_jobs'
+import * as migration_20261105_163314_page_blocks from './20261105_163314_page_blocks'
+import * as migration_20261106_025216_seo_noindex from './20261106_025216_seo_noindex'
+import * as migration_20261106_083840_socials from './20261106_083840_socials'
+import * as migration_20261106_092406_ab from './20261106_092406_ab'
+import * as migration_20261106_110114_ab_ended_runs from './20261106_110114_ab_ended_runs'
+import * as migration_20261106_193957_fk_on_delete from './20261106_193957_fk_on_delete'
+import * as migration_20261107_001439_mcp_oauth from './20261107_001439_mcp_oauth'
+import * as migration_20261108_104515_cookie_consent from './20261108_104515_cookie_consent'
+import * as migration_20261108_114554_posts from './20261108_114554_posts'
+import * as migration_20261108_121955_localized_content from './20261108_121955_localized_content'
+import * as migration_20261113_132003_user_roles from './20261113_132003_user_roles'
+import * as migration_20261208_131951_payload_beta_12 from './20261208_131951_payload_beta_12'
+import * as migration_20261208_134258_official_mcp from './20261208_134258_official_mcp'
 
 export const migrations = [
   {
@@ -106,6 +108,16 @@ export const migrations = [
   {
     up: migration_20261113_132003_user_roles.up,
     down: migration_20261113_132003_user_roles.down,
-    name: '20261113_132003_user_roles'
+    name: '20261113_132003_user_roles',
   },
-];
+  {
+    up: migration_20261208_131951_payload_beta_12.up,
+    down: migration_20261208_131951_payload_beta_12.down,
+    name: '20261208_131951_payload_beta_12',
+  },
+  {
+    up: migration_20261208_134258_official_mcp.up,
+    down: migration_20261208_134258_official_mcp.down,
+    name: '20261208_134258_official_mcp',
+  },
+]

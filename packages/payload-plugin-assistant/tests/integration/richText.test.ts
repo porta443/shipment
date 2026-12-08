@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
-import { mcpPlugin } from "@shipment/payload-plugin-mcp";
+import { mcpPlugin } from "@payloadcms/plugin-mcp";
 import {
   BoldFeature,
   HeadingFeature,
@@ -118,7 +118,7 @@ beforeAll(async () => {
           { name: "hero", type: "group", fields: [{ name: "heading", type: "text" }, { name: "richText", type: "richText", editor: withHeadings(["h1"]) }] },
           {
             type: "tabs",
-            tabs: [{ label: "Content", fields: [{ name: "layout", type: "blocks", blocks: [], blockReferences: ["richText", "columns", "cta"] }] }],
+            tabs: [{ label: "Content", fields: [{ name: "layout", type: "blocks", blocks: ["richText", "columns", "cta"] }] }],
           },
           {
             // A fixture editor with lists: the app's editors have none.

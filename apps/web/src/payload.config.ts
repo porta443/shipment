@@ -4,8 +4,8 @@ import { abTestingPlugin } from '@shipment/payload-plugin-ab'
 import { assistantPlugin } from '@shipment/payload-plugin-assistant'
 import { withMarkdownRichText } from '@shipment/payload-plugin-assistant/mcp'
 import { createSqlSeoDataStore, seoAnalyzerPlugin } from '@shipment/payload-seo-analyzer'
-import { mcpPlugin } from '@shipment/payload-plugin-mcp'
 import { sqliteD1Adapter } from '@payloadcms/db-d1-sqlite'
+import { mcpPlugin } from '@payloadcms/plugin-mcp'
 import { seoPlugin } from '@payloadcms/plugin-seo'
 import type { GenerateTitle, GenerateURL } from '@payloadcms/plugin-seo/types'
 import { r2Storage } from '@payloadcms/storage-r2'
@@ -44,7 +44,6 @@ import { formsPlugin } from './plugins/forms'
 import { assistantAuditSink, assistantConversations, assistantTestModel } from './plugins/assistant'
 import { workersAssistantRateLimit } from './plugins/assistantRateLimit'
 import { limitVersions } from './plugins/limitVersions'
-import { oauthRateLimit } from './plugins/oauthRateLimit'
 import { r2SeoCacheStore } from './plugins/seoCacheStore'
 import { searchRateLimit } from './plugins/searchRateLimit'
 import { workersSeoRateLimit } from './plugins/seoRateLimit'
@@ -80,6 +79,11 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+  },
+  auth: {
+    // Workers rejects PBKDF2 above 100,000 iterations (cloudflare/workerd#1346); Payload's
+    // default is 600,000, which makes admin login fail on a deployed Worker.
+    passwordHashIterations: 100000,
   },
   // Page blocks (src/blocks), defined once and listed by slug in each blocks field.
   blocks,
@@ -142,12 +146,12 @@ export default buildConfig({
     }),
   ],
   plugins: [
-    // Serves MCP at POST /api/mcp (packages/payload-plugin-mcp, our fork of @payloadcms/plugin-mcp).
-    // Callers authenticate with a user API key (Claude Code, scripts), the admin's session (the
-    // assistant below) or an OAuth access token (`oauth`: ChatGPT and claude.ai, which only connect
-    // over OAuth; users approve them on a consent page and revoke them under "AI connections").
-    // Without credentials it answers 401 with the OAuth challenge. The discovery documents are also
-    // served at the site root by src/app/[.]well-known.$.ts. See README, "MCP".
+    // Serves MCP at POST /api/mcp (@payloadcms/plugin-mcp). Callers authenticate with a user API
+    // key (Claude Code, scripts), the admin's session (the assistant below) or an OAuth access token
+    // from the plugin's built-in OAuth server (ChatGPT and claude.ai, which only connect over OAuth:
+    // the user signs in to the admin and allows the client at /admin/mcp/authorize). Without
+    // credentials it answers 401 with the OAuth challenge. Root discovery for clients that skip the
+    // challenge's link: src/app/[.]well-known.$.ts. See README, "MCP".
     // `withMarkdownRichText` (every collection with rich text: Pages and Sections through their
     // blocks, Media's caption): findDocuments shows rich text as Markdown, and
     // setRichTextFromMarkdown writes it, for the assistant and external MCP clients alike.
@@ -195,11 +199,11 @@ export default buildConfig({
       mcp: {
         serverOptions: { serverInfo: { name: 'Shipment' } },
       },
-      // The consent page and `resource_name` use the server name above. Every user may connect a
-      // client, whatever their role: it acts as them, with their access (src/access/roles.ts); set
-      // `canConnect` to restrict it. Registration is public: the
-      // plugin caps pending clients, and this limits it per IP (src/plugins/oauthRateLimit.ts).
-      oauth: { rateLimit: oauthRateLimit(cloudflare.OAUTH_RATE_LIMIT_REGISTER) },
+      // `oauth` is left at its default (`{ type: 'builtin' }`, Payload login tokens restricted to
+      // MCP, one session per client). `access` is unset: every signed-in user (`users` is the only
+      // auth collection) may use MCP and allow clients, whatever their role: a client acts as its
+      // user, with their access (src/access/roles.ts). Credentials stay out of MCP's reach: see
+      // the Users collection's beforeOperation hook.
     }),
     // Admin assistant (packages/payload-plugin-assistant): /admin/assistant chats with the content
     // through the MCP tools above, as the signed-in user, on OpenRouter (`OPENROUTER_API_KEY`,

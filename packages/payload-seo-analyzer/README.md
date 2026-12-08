@@ -79,7 +79,7 @@ Inside this monorepo, add the workspace dependency:
 { "dependencies": { "@shipment/payload-seo-analyzer": "workspace:*" } }
 ```
 
-`payload` and `@payloadcms/ui` are peer dependencies (`>=4.0.0-beta.6 <5.0.0`, and `react ^19`). The app supplies them from the pnpm catalog in `pnpm-workspace.yaml`. Never pin them in this package: two copies of `payload` or `@payloadcms/ui` break the admin's React contexts.
+`payload` and `@payloadcms/ui` are peer dependencies (`>=4.0.0-beta.12 <5.0.0`, and `react ^19`). The app supplies them from the pnpm catalog in `pnpm-workspace.yaml`. Never pin them in this package: two copies of `payload` or `@payloadcms/ui` break the admin's React contexts.
 
 The package ships `dist/`. Build it with `pnpm --filter @shipment/payload-seo-analyzer build`, or `pnpm dev` from the root, which also watches it.
 
@@ -545,7 +545,7 @@ The default Workers CPU limit is 30 s per invocation. The whole-site scans that 
 - **Admin components don't update:** regenerate the import map (`pnpm web generate:importmap`).
 - **The dashboard says "building" forever on Workers:** `cacheStore` or `waitUntil` is missing (`onInit` warns), or no Cron Trigger runs `runSeoJobs`.
 - **A plugin env var has no effect on Workers:** declare it in `apps/web/.env.schema`. `--var` on deploy is silently replaced by the schema's value; set it in the shell instead (`SEO_AUDIT_STEP_DOCS=1 varlock-wrangler deploy`).
-- **Admin login fails on a deployed Worker but works locally:** Payload 4 hashes with 600,000 PBKDF2 iterations and Workers reject more than 100,000. The repo patches `payload` (`patches/`); keep the patch when bumping it.
+- **Admin login fails on a deployed Worker but works locally:** Payload 4 hashes with 600,000 PBKDF2 iterations by default and Workers reject more than 100,000. Set `auth: { passwordHashIterations: 100000 }` in `buildConfig`, as the repo does.
 - **HTTP 429 in automated checks:** the expensive endpoints allow 10 calls a minute per user.
 - **`index … already exists` on the first dev request after adding collections:** a drizzle/SQLite push quirk; the next request works.
 - **Payload's dev push stops at a "data loss" prompt:** your local D1 has plugin tables that the current config doesn't. Restore the config, or migrate a fresh `.wrangler/state`.

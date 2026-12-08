@@ -1,6 +1,6 @@
 /**
  * The sidebar's reading of the edit form. Payload form state is reduced to a document
- * (`reduceFieldsToValues`, as the admin form itself does on submit) and mapped by
+ * (`getDataFromFormState`, as the admin form itself does on submit) and mapped by
  * `seoInputFromDoc`, the mapping every server analysis uses.
  *
  * In form state, uploads, authors, `reference` links and reusable sections are IDs, and a
@@ -11,7 +11,7 @@
  * and the fallback when that request fails.
  */
 import type { FormState } from 'payload'
-import { reduceFieldsToValues } from 'payload/shared'
+import { getDataFromFormState } from 'payload/shared'
 
 import { extractTextFromLexical } from '../helpers.js'
 import type { SeoInput } from '../types.js'
@@ -19,7 +19,7 @@ import { extractBlocksContent } from './blockContent.js'
 
 /** Form state reduced to the document the form would save. */
 export function formStateToDoc(formFields: unknown): Record<string, unknown> {
-  const doc = reduceFieldsToValues((formFields ?? {}) as FormState, true)
+  const doc = getDataFromFormState((formFields ?? {}) as FormState, true)
   return doc && typeof doc === 'object' && !Array.isArray(doc) ? (doc as Record<string, unknown>) : {}
 }
 

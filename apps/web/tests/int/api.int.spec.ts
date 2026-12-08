@@ -3,6 +3,7 @@ import config from '@/payload.config'
 
 import { describe, it, beforeAll, expect } from 'vitest'
 
+import { passwordHash } from './localD1/passwordHash'
 import { reservedSlug } from './localD1/reservedSlug'
 import { roles } from './localD1/roles'
 import { seedHome } from './localD1/seedHome'
@@ -38,6 +39,7 @@ describe('API', () => {
 // spec file booting Payload would start another workerd on the same SQLite file (SQLITE_BUSY).
 seoSidebarParity(() => payload)
 seedHome(() => payload)
+passwordHash(() => payload)
 reservedSlug(() => payload)
 siteSearch(() => payload)
 socialsAtomicUpdate(() => payload)

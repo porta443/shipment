@@ -148,8 +148,26 @@ export class AssistantRequestLimitError extends Error {
   }
 }
 
-/** JSON-RPC "Method not found": plugin-mcp advertises no `tools` capability to an anonymous caller. */
+/**
+ * JSON-RPC "Method not found": plugin-mcp without OAuth (`oauth: false`) advertises no `tools`
+ * capability to an anonymous caller.
+ */
 const METHOD_NOT_FOUND = -32601;
+
+/**
+ * Whether the server refused the credentials: plugin-mcp with OAuth (its default) answers an
+ * anonymous or expired session with `401` and the OAuth challenge. The SDK reports it as an
+ * `SdkHttpError` (`data.status`), somewhere in the error's `cause` chain.
+ */
+function isUnauthorized(error: unknown): boolean {
+  for (let current = error, depth = 0; current && depth < 5; depth += 1) {
+    if (typeof current !== "object") return false;
+    const { cause, data } = current as { cause?: unknown; data?: { status?: unknown } };
+    if (data?.status === 401) return true;
+    current = cause;
+  }
+  return false;
+}
 
 /**
  * The JSON-RPC error code behind an MCP failure. The SDK reports it either on the error itself
@@ -176,7 +194,9 @@ export function toDiscoveryError(error: unknown): Error {
   if (error instanceof AssistantNotSignedInError || error instanceof AssistantToolDiscoveryError) {
     return error;
   }
-  if (jsonRpcErrorCode(error) === METHOD_NOT_FOUND) return new AssistantNotSignedInError({ cause: error });
+  if (jsonRpcErrorCode(error) === METHOD_NOT_FOUND || isUnauthorized(error)) {
+    return new AssistantNotSignedInError({ cause: error });
+  }
   const detail = error instanceof Error ? error.message : String(error);
   return new AssistantToolDiscoveryError(detail, { cause: error });
 }

@@ -19,12 +19,12 @@ All are private workspace packages. `packages/onpage` itself is the private `@sh
 ## What the fork changed
 
 - **Dropped the Next.js adapter** (`@payload-onpage/next`) and Payload 3 support. Renamed `@payload-onpage/*` to `@shipment/onpage-*`.
-- **Payload 4.0.0-beta.6** (upstream tests beta.0–beta.4):
+- **Payload 4.0.0-beta.12** (upstream tests beta.0–beta.4):
   - `blockReferences` is gone from blocks fields; shared blocks are listed by slug in `blocks`. The schema serializer and conditions walker read `blocks` only.
   - Globals take document controls under `admin.components.edit` (like collections), not `admin.components.elements`.
   - `@payloadcms/ui`'s `Button` lost the `subtle` style; "Copy preview link" uses `ghost`.
   - The Local API now defaults to `overrideAccess: false`. Every call in the plugin already passes it explicitly; the integration tests' seeding now does too.
-- **Lexical 0.53** (Payload beta.6's version; upstream allows `~0.50 || ~0.52`). Peers and dev dependencies come from the workspace catalog.
+- **Lexical 0.53** (Payload beta.12's version; upstream allows `~0.50 || ~0.52`). Peers and dev dependencies come from the workspace catalog.
 - **Tooling**: pnpm + Turborepo instead of Bun + changesets. Packages still build with `tsc -b` (one output file per source, which keeps `'use client'` directives and the lazy editor chunk), not tsup.
 - **`previewGrantFor(pathname)`** (`@shipment/onpage-tanstack-start/session`): the document a live preview-link grant shares at a server-derived path. Unlike `isDraftEnabled()` it doesn't depend on the request URL, so it holds when a route loader re-runs as a server-function call; callers read the returned document by id (see the app's `loadPage`).
 - **Link viewers' full-page navigation uses `location.replace`**: the router has already pushed the entry, and `assign` added a second one, so Back took two presses.

@@ -7,6 +7,83 @@
  */
 
 /**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "UploadTransforms".
+ */
+export type UploadTransforms = {
+  /**
+   * Time range on the original, in milliseconds. Start inclusive, end exclusive.
+   */
+  clip?: {
+    endMs: number;
+    startMs: number;
+  };
+  /**
+   * Rectangle in original-file pixels, applied before resize and encoding.
+   */
+  crop?: {
+    height: number;
+    width: number;
+    x: number;
+    y: number;
+  };
+  /**
+   * Encoding settings for the output format. Does not select the format.
+   */
+  encoding?: {
+    [k: string]: unknown;
+  };
+  /**
+   * Mirror the image on one or both axes.
+   */
+  flip?: {
+    horizontal?: boolean;
+    vertical?: boolean;
+  };
+  /**
+   * Preferred point as percentages of the original, from 0 to 100.
+   */
+  focalPoint?: {
+    x: number;
+    y: number;
+  };
+  /**
+   * Keep or remove metadata embedded in the output file.
+   */
+  metadataPolicy?: {
+    mode: 'preserve' | 'strip';
+  };
+  /**
+   * One-based, inclusive page range on the original document.
+   */
+  pageRange?: {
+    endPage: number;
+    startPage: number;
+  };
+  /**
+   * Video frame to use as the poster, in milliseconds on the original.
+   */
+  posterFrame?: {
+    timestampMs: number;
+  };
+  /**
+   * Target size for visual media.
+   */
+  resize?: {
+    fit?: 'contain' | 'cover' | 'fill' | 'inside' | 'outside';
+    height?: number;
+    width?: number;
+    withoutEnlargement?: boolean;
+  };
+  /**
+   * Clockwise rotation in degrees.
+   */
+  rotate?: {
+    angle: number;
+  };
+  [k: string]: unknown;
+} | null;
+/**
  * Supported timezones in IANA format.
  *
  * This interface was referenced by `Config`'s JSON-Schema
@@ -184,9 +261,6 @@ export interface Config {
     'ab-experiments': AbExperiment;
     'social-posts': SocialPost;
     'social-templates': SocialTemplate;
-    'mcp-oauth-clients': McpOauthClient;
-    'mcp-oauth-connections': McpOauthConnection;
-    'mcp-oauth-tokens': McpOauthToken;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -211,9 +285,6 @@ export interface Config {
     'ab-experiments': AbExperimentsSelect<false> | AbExperimentsSelect<true>;
     'social-posts': SocialPostsSelect<false> | SocialPostsSelect<true>;
     'social-templates': SocialTemplatesSelect<false> | SocialTemplatesSelect<true>;
-    'mcp-oauth-clients': McpOauthClientsSelect<false> | McpOauthClientsSelect<true>;
-    'mcp-oauth-connections': McpOauthConnectionsSelect<false> | McpOauthConnectionsSelect<true>;
-    'mcp-oauth-tokens': McpOauthTokensSelect<false> | McpOauthTokensSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -557,6 +628,19 @@ export interface User {
         id: string;
         createdAt?: string | null;
         expiresAt: string;
+        refreshCount?: number | null;
+        refreshedAt?: string | null;
+        label?: string | null;
+        type?: string | null;
+        metadata?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
       }[]
     | null;
   password?: string | null;
@@ -767,6 +851,8 @@ export interface Media {
   filesize?: number | null;
   width?: number | null;
   height?: number | null;
+  _stored?: boolean | null;
+  _transforms?: UploadTransforms;
   original?: {
     filename?: string | null;
     url?: string | null;
@@ -776,6 +862,7 @@ export interface Media {
     height?: number | null;
     prefix?: string | null;
     _objectKey?: string | null;
+    _stored?: boolean | null;
   };
 }
 /**
@@ -2024,85 +2111,6 @@ export interface SocialTemplate {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "mcp-oauth-clients".
- */
-export interface McpOauthClient {
-  id: number;
-  clientId: string;
-  clientName: string;
-  redirectUris:
-    | {
-        [k: string]: unknown;
-      }
-    | unknown[]
-    | string
-    | number
-    | boolean
-    | null;
-  authorizedAt?: string | null;
-  createdBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * AI clients (ChatGPT, Claude…) that read and edit the site content on behalf of a user, over MCP. Delete a connection to revoke its access.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "mcp-oauth-connections".
- */
-export interface McpOauthConnection {
-  id: number;
-  clientName: string;
-  user?: (number | null) | User;
-  client?: (number | null) | McpOauthClient;
-  redirectUri: string;
-  resource: string;
-  lastUsedAt?: string | null;
-  expiresAt: string;
-  createdBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "mcp-oauth-tokens".
- */
-export interface McpOauthToken {
-  id: number;
-  hash: string;
-  kind: 'code' | 'access' | 'refresh' | 'used';
-  connection?: (number | null) | McpOauthConnection;
-  user?: (number | null) | User;
-  client?: (number | null) | McpOauthClient;
-  expiresAt: string;
-  codeChallenge?: string | null;
-  createdBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -2527,6 +2535,11 @@ export interface UsersSelect<T extends boolean = true> {
         id?: T;
         createdAt?: T;
         expiresAt?: T;
+        refreshCount?: T;
+        refreshedAt?: T;
+        label?: T;
+        type?: T;
+        metadata?: T;
       };
 }
 /**
@@ -2551,6 +2564,8 @@ export interface MediaSelect<T extends boolean = true> {
   filesize?: T;
   width?: T;
   height?: T;
+  _stored?: T;
+  _transforms?: T;
   original?:
     | T
     | {
@@ -2562,6 +2577,7 @@ export interface MediaSelect<T extends boolean = true> {
         height?: T;
         prefix?: T;
         _objectKey?: T;
+        _stored?: T;
       };
 }
 /**
@@ -2758,54 +2774,6 @@ export interface SocialTemplatesSelect<T extends boolean = true> {
         facebookMessage?: T;
         gbpSummary?: T;
       };
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "mcp-oauth-clients_select".
- */
-export interface McpOauthClientsSelect<T extends boolean = true> {
-  clientId?: T;
-  clientName?: T;
-  redirectUris?: T;
-  authorizedAt?: T;
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "mcp-oauth-connections_select".
- */
-export interface McpOauthConnectionsSelect<T extends boolean = true> {
-  clientName?: T;
-  user?: T;
-  client?: T;
-  redirectUri?: T;
-  resource?: T;
-  lastUsedAt?: T;
-  expiresAt?: T;
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "mcp-oauth-tokens_select".
- */
-export interface McpOauthTokensSelect<T extends boolean = true> {
-  hash?: T;
-  kind?: T;
-  connection?: T;
-  user?: T;
-  client?: T;
-  expiresAt?: T;
-  codeChallenge?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -3502,8 +3470,7 @@ export interface CollectionQueryWidget {
       | 'seo-settings'
       | 'seo-redirects'
       | 'social-posts'
-      | 'social-templates'
-      | 'mcp-oauth-connections';
+      | 'social-templates';
     where?:
       | {
           [k: string]: unknown;
@@ -3540,7 +3507,6 @@ export interface ActivityWidget {
           | 'seo-redirects'
           | 'social-posts'
           | 'social-templates'
-          | 'mcp-oauth-connections'
         )[]
       | null;
   };
