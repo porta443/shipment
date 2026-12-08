@@ -100,7 +100,7 @@ export default buildConfig({
     fromName: process.env.EMAIL_FROM_NAME || cloudflare.EMAIL_FROM_NAME || siteName,
   }),
   // POST /api/seed/home: the template's landing page as the homepage, plus example blog posts;
-  // POST /api/seed/blog: the blog posts alone (src/endpoints/seed).
+  // POST /api/seed/blog: the blog posts alone (src/endpoints/seed). Admins only.
   endpoints: [seedHomeEndpoint, seedBlogEndpoint],
   globals: [Header, Footer],
   secret,
@@ -201,7 +201,8 @@ export default buildConfig({
       },
       // `oauth` is left at its default (`{ type: 'builtin' }`, Payload login tokens restricted to
       // MCP, one session per client). `access` is unset: every signed-in user (`users` is the only
-      // auth collection) may use MCP and allow clients. Credentials stay out of MCP's reach: see
+      // auth collection) may use MCP and allow clients, whatever their role: a client acts as its
+      // user, with their access (src/access/roles.ts). Credentials stay out of MCP's reach: see
       // the Users collection's beforeOperation hook.
     }),
     // Admin assistant (packages/payload-plugin-assistant): /admin/assistant chats with the content

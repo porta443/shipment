@@ -25,7 +25,7 @@ export const passwordHash = (getPayload: () => Payload) =>
 
       const user = await payload.create({
         collection: 'users',
-        data: { email, password },
+        data: { email, password, role: 'author' },
         overrideAccess: true,
       })
       id = user.id
