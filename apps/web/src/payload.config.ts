@@ -81,6 +81,11 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+  auth: {
+    // Workers rejects PBKDF2 above 100,000 iterations (cloudflare/workerd#1346); Payload's
+    // default is 600,000, which makes admin login fail on a deployed Worker.
+    passwordHashIterations: 100000,
+  },
   // Page blocks (src/blocks), defined once and listed by slug in each blocks field.
   blocks,
   collections: [Pages, Posts, Authors, Categories, Sections, Users, Media, Folders, Tags],

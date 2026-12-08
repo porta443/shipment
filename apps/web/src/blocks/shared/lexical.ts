@@ -20,7 +20,9 @@ const text = (value: string, format = 0) => ({
 const element = (type: string, children: SerializedLexicalNode[], extra = {}) => ({
   type,
   children,
-  direction: 'ltr' as const,
+  // No explicit direction: since Payload beta.10 the HTML and JSX converters render a stored
+  // `ltr` as `dir="ltr"`, and `null` follows the page.
+  direction: null,
   format: '' as const,
   indent: 0,
   version: 1,

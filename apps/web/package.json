@@ -96,7 +96,7 @@
     "@types/react-dom": "catalog:",
     "@varlock/cloudflare-integration": "^1.6.3",
     "@vitejs/plugin-react": "6.0.3",
-    "@vitejs/plugin-rsc": "^0.5.21",
+    "@vitejs/plugin-rsc": "^0.5.38",
     "esbuild": "0.27.7",
     "eslint": "^9.16.0",
     "jsdom": "28.0.0",
@@ -112,7 +112,7 @@
     "wrangler": "4.156.0"
   },
   "engines": {
-    "node": ">=24.22.1",
+    "node": "^24.22.3 || >=26.13.1",
     "pnpm": "^9 || ^10 || ^11"
   },
   "cloudflare": {
