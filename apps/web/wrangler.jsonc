@@ -115,14 +115,6 @@
       "namespace_id": "1005",
       "simple": { "limit": 20, "period": 60 },
     },
-    // MCP OAuth client registration (`POST /api/oauth/register`, unauthenticated), per client IP.
-    // ChatGPT and claude.ai register once per connector; this stops a script filling the pending
-    // clients (the plugin also caps them at `maxPendingClients`). See src/plugins/oauthRateLimit.ts.
-    {
-      "name": "OAUTH_RATE_LIMIT_REGISTER",
-      "namespace_id": "1006",
-      "simple": { "limit": 10, "period": 60 },
-    },
     // Site search queries (`GET /api/search` and the `/search` page, unauthenticated), per client
     // IP. The header's palette sends one query per typing pause; this only stops a script. Generous
     // enough for visitors behind one shared IP. See src/plugins/searchRateLimit.ts.
@@ -229,11 +221,6 @@
           "name": "ASSISTANT_RATE_LIMIT",
           "namespace_id": "1105",
           "simple": { "limit": 20, "period": 60 },
-        },
-        {
-          "name": "OAUTH_RATE_LIMIT_REGISTER",
-          "namespace_id": "1106",
-          "simple": { "limit": 10, "period": 60 },
         },
         {
           "name": "SEARCH_RATE_LIMIT",

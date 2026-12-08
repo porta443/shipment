@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
-import { mcpPlugin } from "@shipment/payload-plugin-mcp";
+import { mcpPlugin } from "@payloadcms/plugin-mcp";
 import { createMCPClient, type MCPClient } from "@tanstack/ai-mcp";
 import { buildConfig, getPayload } from "payload";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -186,7 +186,7 @@ describe("plugin-mcp's tools", () => {
 
     const offered = [...byName.values()].filter((tool) => !DROPPED.has(tool.name));
     const fixtures: ToolFixtures = {
-      recordedWith: `@shipment/payload-plugin-mcp ${(JSON.parse(readFileSync(fileURLToPath(new URL("../../../payload-plugin-mcp/package.json", import.meta.url)), "utf8")) as { version: string }).version}`,
+      recordedWith: `@payloadcms/plugin-mcp ${(JSON.parse(readFileSync(fileURLToPath(new URL("../../node_modules/@payloadcms/plugin-mcp/package.json", import.meta.url)), "utf8")) as { version: string }).version}`,
       tools: Object.fromEntries(offered.map((tool) => [tool.name, { needsApproval: approvalOf(tool) }]).sort(([a], [b]) => String(a).localeCompare(String(b)))),
       calls,
     };

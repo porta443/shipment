@@ -49,7 +49,7 @@ import { PerformanceView as PerformanceView_566a4016f5c99fe9afdd1f55ba9890f7 } f
 import { SchemaBuilderView as SchemaBuilderView_566a4016f5c99fe9afdd1f55ba9890f7 } from '@shipment/payload-seo-analyzer/views'
 import { SocialsAdminView as SocialsAdminView_9c8c7694599de0f7b3353aa5af430815 } from '@shipment/payload-plugin-socials/rsc'
 import { FormsView as FormsView_b77df0d27b5aaa3c7a473aa616ea6c8b } from '@/forms/admin/FormsView'
-import { OAuthContinueView as OAuthContinueView_a6570727fdd7df48fb373c576d1a113e } from '@shipment/payload-plugin-mcp/client'
+import { MCPAuthorizeView as MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2 } from '@payloadcms/plugin-mcp/rsc'
 import { WelcomeWidget as WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { CollectionCards as CollectionCards_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { CollectionQueryWidget as CollectionQueryWidget_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
@@ -113,7 +113,7 @@ export const importMap = {
   "@shipment/payload-seo-analyzer/views#SchemaBuilderView": SchemaBuilderView_566a4016f5c99fe9afdd1f55ba9890f7,
   "@shipment/payload-plugin-socials/rsc#SocialsAdminView": SocialsAdminView_9c8c7694599de0f7b3353aa5af430815,
   "@/forms/admin/FormsView#FormsView": FormsView_b77df0d27b5aaa3c7a473aa616ea6c8b,
-  "@shipment/payload-plugin-mcp/client#OAuthContinueView": OAuthContinueView_a6570727fdd7df48fb373c576d1a113e,
+  "@payloadcms/plugin-mcp/rsc#MCPAuthorizeView": MCPAuthorizeView_a5859e694d23fd11a46e2dcf78fce1a2,
   "@payloadcms/ui/rsc#WelcomeWidget": WelcomeWidget_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#CollectionCards": CollectionCards_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#CollectionQueryWidget": CollectionQueryWidget_ab83ff7e88da8d3530831f296ec4756a,

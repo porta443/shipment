@@ -194,6 +194,9 @@ catalogs:
     '@payloadcms/live-preview-react':
       specifier: 4.0.0-beta.12
       version: 4.0.0-beta.12
+    '@payloadcms/plugin-mcp':
+      specifier: 4.0.0-beta.12
+      version: 4.0.0-beta.12
     '@payloadcms/plugin-seo':
       specifier: 4.0.0-beta.12
       version: 4.0.0-beta.12
@@ -283,6 +286,9 @@ importers:
       '@payloadcms/live-preview-react':
         specifier: 'catalog:'
         version: 4.0.0-beta.12(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@payloadcms/plugin-mcp':
+        specifier: 'catalog:'
+        version: 4.0.0-beta.12(@payloadcms/ui@4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3))(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))
       '@payloadcms/plugin-seo':
         specifier: 'catalog:'
         version: 4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3)
@@ -319,9 +325,6 @@ importers:
       '@shipment/payload-plugin-assistant':
         specifier: workspace:*
         version: link:../../packages/payload-plugin-assistant
-      '@shipment/payload-plugin-mcp':
-        specifier: workspace:*
-        version: link:../../packages/payload-plugin-mcp
       '@shipment/payload-plugin-socials':
         specifier: workspace:*
         version: link:../../packages/payload-plugin-socials
@@ -763,15 +766,15 @@ importers:
       '@payloadcms/db-sqlite':
         specifier: 'catalog:'
         version: 4.0.0-beta.12(@cloudflare/workers-types@5.20261023.1)(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))(supports-color@7.2.0)
+      '@payloadcms/plugin-mcp':
+        specifier: 'catalog:'
+        version: 4.0.0-beta.12(@payloadcms/ui@4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3))(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))
       '@payloadcms/richtext-lexical':
         specifier: 'catalog:'
         version: 4.0.0-beta.12(@faceless-ui/modal@3.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@faceless-ui/scroll-info@2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3)(yjs@13.6.33)
       '@payloadcms/ui':
         specifier: 'catalog:'
         version: 4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3)
-      '@shipment/payload-plugin-mcp':
-        specifier: workspace:*
-        version: link:../payload-plugin-mcp
       '@testing-library/react':
         specifier: 16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -796,37 +799,6 @@ importers:
       react-dom:
         specifier: 'catalog:'
         version: 19.3.1(react@19.3.1)
-      tsup:
-        specifier: ^8.5.1
-        version: 8.5.1(jiti@2.7.0)(postcss@8.5.32)(supports-color@7.2.0)(tsx@4.23.15)(typescript@6.0.3)
-      typescript:
-        specifier: 'catalog:'
-        version: 6.0.3
-      vitest:
-        specifier: ^4.1.11
-        version: 4.1.12(@types/node@24.12.3)(@vitest/coverage-v8@4.1.12)(happy-dom@21.0.4)(jsdom@29.1.1)(vite@8.3.0(@types/node@24.12.3)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.15))
-
-  packages/payload-plugin-mcp:
-    dependencies:
-      '@modelcontextprotocol/server':
-        specifier: 2.4.0
-        version: 2.4.0
-    devDependencies:
-      '@payloadcms/db-sqlite':
-        specifier: 'catalog:'
-        version: 4.0.0-beta.12(@cloudflare/workers-types@5.20261023.1)(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))(supports-color@7.2.0)
-      '@types/node':
-        specifier: 24.12.3
-        version: 24.12.3
-      '@types/react':
-        specifier: 'catalog:'
-        version: 19.3.0
-      payload:
-        specifier: 'catalog:'
-        version: 4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3)
-      react:
-        specifier: 'catalog:'
-        version: 19.3.1
       tsup:
         specifier: ^8.5.1
         version: 8.5.1(jiti@2.7.0)(postcss@8.5.32)(supports-color@7.2.0)(tsx@4.23.15)(typescript@6.0.3)
@@ -3017,6 +2989,13 @@ packages:
       payload: 4.0.0-beta.12
       react: ^19.3.1
       react-dom: ^19.3.1
+
+  '@payloadcms/plugin-mcp@4.0.0-beta.12':
+    resolution: {integrity: sha512-OjOQQL/Ea+yxk2/Q1GpLkUKPO5nAjqWfuK2e4MFc/5soS8CvWyqKoW382aWQBE6EAHOo8Pixa5rYRvLorPuTNg==}
+    hasBin: true
+    peerDependencies:
+      '@payloadcms/ui': 4.0.0-beta.12
+      payload: 4.0.0-beta.12
 
   '@payloadcms/plugin-seo@4.0.0-beta.12':
     resolution: {integrity: sha512-Zpr2451yKtNA7knrpPtvybHDqU/XCgSf8H+8Or1kCesSKEg86hfQBQzmrdUFMldoIUkaDwxMv1JRQZOvmQXuIw==}
@@ -9683,6 +9662,13 @@ snapshots:
       - monaco-editor
       - supports-color
       - typescript
+
+  '@payloadcms/plugin-mcp@4.0.0-beta.12(@payloadcms/ui@4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3))(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))':
+    dependencies:
+      '@modelcontextprotocol/server': 2.4.0
+      '@payloadcms/ui': 4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3)
+      payload: 4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3)
+      tsx: 4.23.15
 
   '@payloadcms/plugin-seo@4.0.0-beta.12(@types/react@19.3.0)(monaco-editor@0.57.0)(payload@4.0.0-beta.12(graphql@16.14.2)(supports-color@7.2.0)(typescript@6.0.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
