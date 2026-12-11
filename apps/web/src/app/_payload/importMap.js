@@ -1,3 +1,6 @@
+/* THIS FILE WAS GENERATED AUTOMATICALLY BY PAYLOAD. */
+/* DO NOT MODIFY IT BECAUSE IT COULD BE REWRITTEN AT ANY TIME. */
+
 import { OverviewComponent as OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
@@ -25,6 +28,8 @@ import { ParagraphFeatureClient as ParagraphFeatureClient_e70f5e05f09f93e00b997e
 import { NullField as NullField_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { HierarchyField as HierarchyField_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { HierarchyButton as HierarchyButton_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
+import { FolderIcon as FolderIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
+import { TagIcon as TagIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { SocialTemplateFieldBuilder as SocialTemplateFieldBuilder_6f75135b89b4101eea84a09400aa6a84 } from '@shipment/payload-plugin-socials/client'
 import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
@@ -32,14 +37,19 @@ import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4
 import { RowLabel as RowLabel_ec255a65fa6fa8d1faeb09cf35284224 } from '@/Header/RowLabel'
 import { RowLabel as RowLabel_1f6ff6ff633e3695d348f4f3c58f1466 } from '@/Footer/RowLabel'
 import { RowLabel as RowLabel_881d177759bf43ec466dd71c19bfba23 } from '@/blocks/shared/RowLabel'
+import { AdminNav as AdminNav_381c09fb67313a4818bbdcc2f1cf69a5 } from '@/components/Admin/AdminNav'
+import { BrandIcon as BrandIcon_0fa51e75b3aa7fd93c76120e01e251bc } from '@/components/Admin/BrandIcon'
+import { BrandLogo as BrandLogo_8f3b1367459ba928272356e0e6a3f7c2 } from '@/components/Admin/BrandLogo'
+import { AdminHeaderControls as AdminHeaderControls_1a718f8c22e4a98480d46e6f41d4642e } from '@/components/Admin/AdminHeaderActionsClient'
+import { AdminHeaderSearch as AdminHeaderSearch_1a718f8c22e4a98480d46e6f41d4642e } from '@/components/Admin/AdminHeaderActionsClient'
+import { AdminHeaderStatus as AdminHeaderStatus_78d152b0d294c9c3adee2f72e551bc11 } from '@/components/Admin/AdminHeaderActions'
 import { AssistantNavLink as AssistantNavLink_f8988aa121d95a35ca8909d17453c53e } from '@shipment/payload-plugin-assistant/admin/AssistantNavLink'
 import { SeoNavLink as SeoNavLink_3d7aee1cd51fbf4662c25c06ed93689b } from '@shipment/payload-seo-analyzer/client'
 import { FormsNavLink as FormsNavLink_f52755bbcfa6884da04ddae9eba88746 } from '@/forms/admin/FormsNavLink'
 import { SocialsDashboardWidget as SocialsDashboardWidget_6f75135b89b4101eea84a09400aa6a84 } from '@shipment/payload-plugin-socials/client'
 import { SocialsNavLink as SocialsNavLink_6f75135b89b4101eea84a09400aa6a84 } from '@shipment/payload-plugin-socials/client'
-import { FolderIcon as FolderIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { HierarchySidebarTabServer as HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
-import { TagIcon as TagIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
+import { AdminDashboard as AdminDashboard_8253ee2f6f15e0bd0bb026302e555b02 } from '@/components/Admin/AdminDashboard'
 import { AssistantView as AssistantView_db3be32a3081dbc33f8ab1f285773e4c } from '@shipment/payload-plugin-assistant/admin/AssistantView'
 import { SeoView as SeoView_566a4016f5c99fe9afdd1f55ba9890f7 } from '@shipment/payload-seo-analyzer/views'
 import { SitemapAuditView as SitemapAuditView_566a4016f5c99fe9afdd1f55ba9890f7 } from '@shipment/payload-seo-analyzer/views'
@@ -89,6 +99,8 @@ export const importMap = {
   "@payloadcms/ui#NullField": NullField_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/ui/rsc#HierarchyField": HierarchyField_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#HierarchyButton": HierarchyButton_ab83ff7e88da8d3530831f296ec4756a,
+  "@payloadcms/ui#FolderIcon": FolderIcon_3817bf644402e67bfe6577f60ef982de,
+  "@payloadcms/ui#TagIcon": TagIcon_3817bf644402e67bfe6577f60ef982de,
   "@shipment/payload-plugin-socials/client#SocialTemplateFieldBuilder": SocialTemplateFieldBuilder_6f75135b89b4101eea84a09400aa6a84,
   "@payloadcms/ui#LLMInstructionsDescription": LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/richtext-lexical/client#StrikethroughFeatureClient": StrikethroughFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
@@ -96,14 +108,19 @@ export const importMap = {
   "@/Header/RowLabel#RowLabel": RowLabel_ec255a65fa6fa8d1faeb09cf35284224,
   "@/Footer/RowLabel#RowLabel": RowLabel_1f6ff6ff633e3695d348f4f3c58f1466,
   "@/blocks/shared/RowLabel#RowLabel": RowLabel_881d177759bf43ec466dd71c19bfba23,
+  "@/components/Admin/AdminNav#AdminNav": AdminNav_381c09fb67313a4818bbdcc2f1cf69a5,
+  "@/components/Admin/BrandIcon#BrandIcon": BrandIcon_0fa51e75b3aa7fd93c76120e01e251bc,
+  "@/components/Admin/BrandLogo#BrandLogo": BrandLogo_8f3b1367459ba928272356e0e6a3f7c2,
+  "@/components/Admin/AdminHeaderActionsClient#AdminHeaderControls": AdminHeaderControls_1a718f8c22e4a98480d46e6f41d4642e,
+  "@/components/Admin/AdminHeaderActionsClient#AdminHeaderSearch": AdminHeaderSearch_1a718f8c22e4a98480d46e6f41d4642e,
+  "@/components/Admin/AdminHeaderActions#AdminHeaderStatus": AdminHeaderStatus_78d152b0d294c9c3adee2f72e551bc11,
   "@shipment/payload-plugin-assistant/admin/AssistantNavLink#AssistantNavLink": AssistantNavLink_f8988aa121d95a35ca8909d17453c53e,
   "@shipment/payload-seo-analyzer/client#SeoNavLink": SeoNavLink_3d7aee1cd51fbf4662c25c06ed93689b,
   "@/forms/admin/FormsNavLink#FormsNavLink": FormsNavLink_f52755bbcfa6884da04ddae9eba88746,
   "@shipment/payload-plugin-socials/client#SocialsDashboardWidget": SocialsDashboardWidget_6f75135b89b4101eea84a09400aa6a84,
   "@shipment/payload-plugin-socials/client#SocialsNavLink": SocialsNavLink_6f75135b89b4101eea84a09400aa6a84,
-  "@payloadcms/ui#FolderIcon": FolderIcon_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/ui/rsc#HierarchySidebarTabServer": HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a,
-  "@payloadcms/ui#TagIcon": TagIcon_3817bf644402e67bfe6577f60ef982de,
+  "@/components/Admin/AdminDashboard#AdminDashboard": AdminDashboard_8253ee2f6f15e0bd0bb026302e555b02,
   "@shipment/payload-plugin-assistant/admin/AssistantView#AssistantView": AssistantView_db3be32a3081dbc33f8ab1f285773e4c,
   "@shipment/payload-seo-analyzer/views#SeoView": SeoView_566a4016f5c99fe9afdd1f55ba9890f7,
   "@shipment/payload-seo-analyzer/views#SitemapAuditView": SitemapAuditView_566a4016f5c99fe9afdd1f55ba9890f7,

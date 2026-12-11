@@ -75,10 +75,30 @@ const generateURL: GenerateURL<Page | Post> = ({ collectionConfig, collectionSlu
 
 export default buildConfig({
   admin: {
-    user: Users.slug,
+    components: {
+      Nav: '@/components/Admin/AdminNav#AdminNav',
+      actions: [
+        '@/components/Admin/AdminHeaderActionsClient#AdminHeaderControls',
+        '@/components/Admin/AdminHeaderActionsClient#AdminHeaderSearch',
+        '@/components/Admin/AdminHeaderActions#AdminHeaderStatus',
+      ],
+      graphics: {
+        Icon: '@/components/Admin/BrandIcon#BrandIcon',
+        Logo: '@/components/Admin/BrandLogo#BrandLogo',
+      },
+      views: {
+        dashboard: {
+          Component: '@/components/Admin/AdminDashboard#AdminDashboard',
+        },
+      },
+    },
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    meta: {
+      titleSuffix: ` · ${siteName} CMS`,
+    },
+    user: Users.slug,
   },
   auth: {
     // Workers rejects PBKDF2 above 100,000 iterations (cloudflare/workerd#1346); Payload's
