@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { authenticatedOrLocal } from '@/access/authenticated'
 import { editors } from '@/access/roles'
 import { mediaField } from '@/blocks/shared/fields'
 
@@ -12,7 +13,7 @@ export const Authors: CollectionConfig = {
   access: {
     create: editors,
     delete: editors,
-    read: () => true,
+    read: authenticatedOrLocal,
     update: editors,
   },
   defaultPopulate: {

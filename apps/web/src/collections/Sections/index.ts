@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { authenticatedOrLocal } from '@/access/authenticated'
 import { editors } from '@/access/roles'
 import { sectionBlockSlugs } from '@/blocks'
 
@@ -13,8 +14,9 @@ export const Sections: CollectionConfig = {
   access: {
     create: editors,
     delete: editors,
-    // Public on the pages that use it anyway.
-    read: () => true,
+    // Rendered on published pages via Local API; keep `/api/sections` private so unlinked or
+    // upcoming sections aren't exposed over anonymous REST.
+    read: authenticatedOrLocal,
     update: editors,
   },
   admin: {

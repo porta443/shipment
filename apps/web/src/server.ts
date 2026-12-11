@@ -6,8 +6,10 @@ import {
   defaultStreamHandler,
 } from '@tanstack/react-start/server'
 
+import { cloudflareEnv, isWorkersRuntime } from '#cloudflare-runtime'
 import { assistantConversationDependencies } from './plugins/assistant'
 import { withDefaultCacheControl } from './utilities/cacheControl'
+import { canonicalRedirect, withSecurityHeaders } from './utilities/securityHeaders'
 
 // The admin assistant's Durable Objects (one per conversation, one per user's conversation list):
 // a Worker must export every Durable Object class it binds (`durable_objects` in wrangler.jsonc).
@@ -38,8 +40,17 @@ const startFetch = createStartHandler(defaultStreamHandler)
  * src/utilities/cacheControl.ts.
  */
 const entry = createServerEntry({
-  fetch: async (...args: Parameters<typeof startFetch>) =>
-    withDefaultCacheControl(await startFetch(...args)),
+  fetch: async (...args: Parameters<typeof startFetch>) => {
+    const [request] = args
+    const redirect = canonicalRedirect(request, {
+      enforceHttps: isWorkersRuntime,
+      siteUrl: process.env.SITE_URL || cloudflareEnv.SITE_URL,
+    })
+    const response = redirect ?? (await startFetch(...args))
+    return withSecurityHeaders(request, withDefaultCacheControl(response), {
+      dev: !isWorkersRuntime,
+    })
+  },
 })
 
 /**

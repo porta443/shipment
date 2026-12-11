@@ -46,4 +46,13 @@ describe('wrangler.jsonc', () => {
     expect(forms()).toEqual({ db: 'shipment-forms', limit: '1008' })
     expect(forms('staging')).toEqual({ db: 'shipment-forms-staging', limit: '1108' })
   })
+
+  it('binds AUTH_RATE_LIMIT in every environment, on its own namespace id', () => {
+    const authLimit = (env?: string) =>
+      (read(env).ratelimits as Array<{ name: string; namespace_id: string }>).find(
+        (r) => r.name === 'AUTH_RATE_LIMIT',
+      )?.namespace_id
+    expect(authLimit()).toBe('1009')
+    expect(authLimit('staging')).toBe('1109')
+  })
 })

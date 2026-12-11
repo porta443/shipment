@@ -6,6 +6,7 @@ import { describe, it, beforeAll, expect } from 'vitest'
 import { passwordHash } from './localD1/passwordHash'
 import { reservedSlug } from './localD1/reservedSlug'
 import { roles } from './localD1/roles'
+import { securityHardeningSuite } from './localD1/securityHardening'
 import { seedHome } from './localD1/seedHome'
 import { seoSidebarParity } from './localD1/seoSidebarParity'
 import { siteSearch } from './localD1/siteSearch'
@@ -44,3 +45,4 @@ reservedSlug(() => payload)
 siteSearch(() => payload)
 socialsAtomicUpdate(() => payload)
 roles(() => payload)
+securityHardeningSuite(() => payload)

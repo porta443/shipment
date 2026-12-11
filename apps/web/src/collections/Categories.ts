@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { authenticatedOrLocal } from '@/access/authenticated'
 import { editors } from '@/access/roles'
 
 /** Post categories, each with an archive at `/blog/category/<slug>`. */
@@ -8,7 +9,7 @@ export const Categories: CollectionConfig = {
   access: {
     create: editors,
     delete: editors,
-    read: () => true,
+    read: authenticatedOrLocal,
     update: editors,
   },
   defaultPopulate: {

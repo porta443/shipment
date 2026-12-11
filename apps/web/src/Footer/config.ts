@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
+import { authenticatedOrLocal } from '@/access/authenticated'
 import { editors } from '@/access/roles'
 
 import { defaultCookieConsentCopy } from '@/components/CookieConsent/copy'
@@ -8,7 +9,7 @@ import { link } from '@/fields/link'
 export const Footer: GlobalConfig = {
   slug: 'footer',
   access: {
-    read: () => true,
+    read: authenticatedOrLocal,
     update: editors,
   },
   fields: [

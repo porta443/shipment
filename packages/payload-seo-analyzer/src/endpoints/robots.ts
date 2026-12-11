@@ -30,10 +30,10 @@ export function createRobotsHandler(targetCollections: string[], seoConfig?: Seo
       // `Sitemap:` line is invalid.
       const serverUrl = resolveSiteUrl(seoConfig?.siteUrl, requestOrigin(req))
 
+      // Admin and API paths are kept out of search indexes with `X-Robots-Tag: noindex, nofollow`
+      // rather than `Disallow:` lines here, which would advertise internal routes in robots.txt.
       let content = `User-agent: *\n`
       content += `Allow: /\n`
-      content += `Disallow: /admin/*\n`
-      content += `Disallow: /api/*\n`
 
       // Add custom rules from settings (sanitized — only valid directive lines).
       const customRules = sanitizeRobotsRules(config?.robotsCustomRules)
