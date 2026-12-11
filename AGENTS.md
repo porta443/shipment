@@ -35,7 +35,7 @@ Pages are built from section blocks in `apps/web/src/blocks/` (Hero, Pricing, FA
 
 ## Access and roles
 
-Users have one role: `admin`, `editor` or `author` (`apps/web/src/access/roles.ts`, where each role's reach is documented). Give every new collection and global explicit `create`/`update`/`delete` access built from those helpers (`editors`, `admins`, `editorsOrCreator`…): Payload's default lets any signed-in user, authors included, write. Custom endpoints and admin views check `hasRole(req.user, …)`, not just `req.user`. `createdBy` (Payload 4's authorship field, on every collection) is what "authors edit their own" keys on; don't add an owner field.
+Users have one role: `admin`, `editor` or `author` (`apps/web/src/access/roles.ts`, where each role's reach is documented). Give every new collection and global explicit `create`/`update`/`delete` access built from those helpers (`editors`, `admins`, `editorsOrCreator`…): Payload's default lets any signed-in user, authors included, write. For `read`, use `authenticatedOrPublished` on drafted content collections, `authenticatedOrLocal` (`apps/web/src/access/authenticated.ts`) on supporting non-draft collections and globals that SSR reads via the Local API (never `() => true`, which exposes unlinked records or PII over anonymous REST), and `authenticatedField` on any sensitive or PII fields. `securityHardening()` (`apps/web/src/plugins/securityHardening.ts`) keeps `/api/access`, `docAccess`, `readVersions`, and `createdBy`/`updatedBy` private to signed-in users. Custom endpoints and admin views check `hasRole(req.user, …)`, not just `req.user`. `createdBy` (Payload 4's authorship field, on every collection) is what "authors edit their own" keys on; don't add an owner field.
 
 ## Cloudflare D1 / R2
 

@@ -46,6 +46,7 @@ import { workersAssistantRateLimit } from './plugins/assistantRateLimit'
 import { limitVersions } from './plugins/limitVersions'
 import { r2SeoCacheStore } from './plugins/seoCacheStore'
 import { searchRateLimit } from './plugins/searchRateLimit'
+import { securityHardening } from './plugins/securityHardening'
 import { workersSeoRateLimit } from './plugins/seoRateLimit'
 import { siteSearch } from './plugins/siteSearch'
 import { SocialsPlugin } from './plugins/socials'
@@ -96,6 +97,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     meta: {
+      defaultOGImageType: 'off',
+      robots: 'noindex, nofollow',
       titleSuffix: ` · ${siteName} CMS`,
     },
     user: Users.slug,
@@ -390,6 +393,10 @@ export default buildConfig({
       waitUntil,
       rateLimit: searchRateLimit(cloudflare.SEARCH_RATE_LIMIT),
     }),
+    // Near last, so it also covers collections and globals added by plugins above: locks down
+    // `/api/access` (and collection/global `docAccess`), hides `createdBy`/`updatedBy` from
+    // anonymous readers, and keeps `readVersions` authenticated.
+    securityHardening(),
     // Last, so the cap also covers collections the plugins above add.
     limitVersions({ max: 20 }),
   ],

@@ -49,6 +49,15 @@ describe('robots.txt site URL', () => {
     const text = await (await createRobotsHandler(['pages'], { siteUrl: 'https://public.example/' })(req)).text()
     expect(text).toContain('Sitemap: https://public.example/sitemap.xml')
   })
+
+  it('does not advertise /admin/* or /api/* in the default output', async () => {
+    const { createRobotsHandler } = await import('../endpoints/robots.js')
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const req = { url: 'https://shop.example/robots.txt', payload: makePayload() } as any
+    const text = await (await createRobotsHandler(['pages'])(req)).text()
+    expect(text).not.toContain('/admin')
+    expect(text).not.toContain('/api')
+  })
 })
 
 describe('sitemap.xml site URL', () => {

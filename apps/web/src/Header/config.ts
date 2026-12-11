@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
+import { authenticatedOrLocal } from '@/access/authenticated'
 import { editors } from '@/access/roles'
 
 import { link } from '@/fields/link'
@@ -7,7 +8,7 @@ import { link } from '@/fields/link'
 export const Header: GlobalConfig = {
   slug: 'header',
   access: {
-    read: () => true,
+    read: authenticatedOrLocal,
     update: editors,
   },
   fields: [

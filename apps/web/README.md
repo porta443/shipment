@@ -330,6 +330,18 @@ The **Form** block (`src/blocks/Form`) renders one of two fixed forms: **contact
 
 The databases (`shipment-forms`, `shipment-forms-staging`) exist and their ids are in `wrangler.jsonc`; a site made from the template creates its own with `pnpm wrangler d1 create <name>` and puts the ids there.
 
+### Security
+
+The template applies baseline hardening at the Worker and Payload layers:
+
+- **Auth rate limiting & lockout.** `AUTH_RATE_LIMIT` (`wrangler.jsonc`, `namespace_id` 1009 / 1109, 5 requests/minute per client IP and operation) guards `POST /api/users/login`, `forgot-password`, `reset-password`, `unlock` and `first-register` in [`src/start.ts`](./src/start.ts) (`src/utilities/authRateLimit.ts`) before Payload touches D1 or PBKDF2, on top of Payload's per-account lockout (`maxLoginAttempts: 5`, `lockTime: 10 min`). Session cookies are marked `Secure` on deployed HTTPS environments (`APP_ENV=production|staging` or an `https://` `SITE_URL`).
+- **HTTPS, canonical host & security headers.** [`src/server.ts`](./src/server.ts) (`src/utilities/securityHeaders.ts`) upgrades plaintext HTTP to HTTPS on deployed Workers, redirects `www.` ↔ apex to match `SITE_URL`, and adds `Strict-Transport-Security` (HTTPS only), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `X-Frame-Options` (`DENY` on `/admin`, `SAMEORIGIN` elsewhere for Live Preview), `X-Robots-Tag: noindex, nofollow` on `/admin` and `/api`, and a Content-Security-Policy (without overwriting stricter per-response policies such as Payload's SVG sandbox CSP). `robots.txt` does not list `/admin/*` or `/api/*`.
+- **Locked-down REST & access endpoints.** [`src/plugins/securityHardening.ts`](./src/plugins/securityHardening.ts) requires authentication on `GET /api/access` and collection/global `docAccess` endpoints (`401` when anonymous), hides `createdBy` and `updatedBy` from anonymous readers across every collection and global, and keeps `readVersions` authenticated. Supporting collections and globals (`sections`, `authors`, `categories`, `header`, `footer`) use `authenticatedOrLocal` so SSR reads them via the Local API while anonymous REST scraping gets `403`. `media` uses `authenticatedOrLocalOrStaticFile` so `/api/media/file/:filename` and SSR stay public while `/api/media` JSON metadata (`_objectKey`, timestamps, unreferenced uploads) stays private. When you add a custom collection or global (such as a `settings` global with contact details), default its `read` to `authenticatedOrLocal` (or `authenticatedOrPublished` for drafted content) and put `authenticatedField` on any sensitive or PII field.
+- **Cloudflare zone checklist.** When onboarding a production domain, also enable these in the Cloudflare dashboard:
+  - **SSL/TLS → Edge Certificates → Always Use HTTPS** (on) and **Minimum TLS Version** (1.2+).
+  - **Security → WAF → Rate limiting rules**: add an edge rate limit on `POST /api/users/login` so floods are dropped before reaching the Worker.
+  - **TLS certificate SANs**: sharing a root domain with a demo or staging subdomain exposes that subdomain in Certificate Transparency logs; use a separate zone or Cloudflare Advanced Certificate Manager if you want them isolated.
+
 ### Current limitations
 
 - No cropping or focal points on Workers (no `sharp`); resizing goes through Cloudflare Images (see [Images](#images)).

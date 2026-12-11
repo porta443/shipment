@@ -10,6 +10,7 @@ import {
   ValidationError,
 } from 'payload'
 
+import { cloudflareEnv } from '#cloudflare-runtime'
 import {
   admins,
   adminsField,
@@ -19,6 +20,18 @@ import {
   hasRole,
   roleOptions,
 } from '@/access/roles'
+
+/**
+ * Mark auth session cookies `Secure` on deployed HTTPS environments (production/staging or any
+ * site with an `https://` `SITE_URL`). Local dev and `pnpm preview` run on `http://localhost`
+ * where `Secure` cookies would break login in non-exempt clients.
+ */
+const useSecureAuthCookies = (() => {
+  const appEnv = process.env.APP_ENV || cloudflareEnv.APP_ENV
+  if (appEnv === 'production' || appEnv === 'staging') return true
+  const siteUrl = process.env.SITE_URL || cloudflareEnv.SITE_URL || ''
+  return siteUrl.startsWith('https://')
+})()
 
 /** The first account (from "Create first user" or a seed) is an admin, whatever was sent. */
 const firstUserIsAdmin: FieldHook = async ({ operation, req, value }) => {
@@ -113,6 +126,14 @@ export const Users: CollectionConfig = {
     // Lets MCP clients and other scripts authenticate with `users API-Key <key>`. A key acts as
     // its user, with that user's role.
     useAPIKey: true,
+    // Lock an account for 10 minutes after 5 failed passwords (Payload's defaults, kept explicit),
+    // on top of the per-IP AUTH_RATE_LIMIT in wrangler.jsonc / src/start.ts.
+    maxLoginAttempts: 5,
+    lockTime: 600_000,
+    cookies: {
+      sameSite: 'Lax',
+      secure: useSecureAuthCookies,
+    },
   },
   hooks: {
     beforeChange: [keepOwnAdminRole],

@@ -7,16 +7,20 @@ import {
 } from '@payloadcms/richtext-lexical'
 import { createFolderField, createTagField } from 'payload'
 
-import { authenticated } from '@/access/authenticated'
+import { authenticated, authenticatedOrLocalOrStaticFile } from '@/access/authenticated'
 import { editorsOrCreator } from '@/access/roles'
 
 export const Media: CollectionConfig = {
   slug: 'media',
   // Every role uploads; authors edit and delete only their own uploads.
+  // Files stay publicly servable (`/api/media/file/:filename`) and SSR populates media via Local
+  // API, while `/api/media` JSON metadata (`_objectKey`, timestamps, unreferenced uploads) stays
+  // private to signed-in users.
   access: {
     create: authenticated,
     delete: editorsOrCreator,
-    read: () => true,
+    read: authenticatedOrLocalOrStaticFile,
+    readVersions: authenticated,
     update: editorsOrCreator,
   },
   fields: [
