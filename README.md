@@ -2,6 +2,8 @@
 
 A Payload 4 + TanStack Start template on Cloudflare Workers (D1 + R2), and the in-house Payload plugins it uses, in one pnpm + Turborepo workspace.
 
+![Shipment CMS admin dashboard](docs/screenshots/dashboard.png)
+
 | Path | Package | What it is |
 | --- | --- | --- |
 | [`apps/web`](apps/web) | `@shipment/web` | The template app: Payload admin + TanStack Start frontend, deployed as one Worker. See its [README](apps/web/README.md). |
