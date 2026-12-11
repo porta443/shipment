@@ -1,3 +1,6 @@
+/* THIS FILE WAS GENERATED AUTOMATICALLY BY PAYLOAD. */
+/* DO NOT MODIFY IT BECAUSE IT COULD BE REWRITTEN AT ANY TIME. */
+
 import { OverviewComponent as OverviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
@@ -25,6 +28,8 @@ import { ParagraphFeatureClient as ParagraphFeatureClient_e70f5e05f09f93e00b997e
 import { NullField as NullField_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { HierarchyField as HierarchyField_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { HierarchyButton as HierarchyButton_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
+import { FolderIcon as FolderIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
+import { TagIcon as TagIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { SocialTemplateFieldBuilder as SocialTemplateFieldBuilder_6f75135b89b4101eea84a09400aa6a84 } from '@shipment/payload-plugin-socials/client'
 import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { StrikethroughFeatureClient as StrikethroughFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
@@ -37,9 +42,7 @@ import { SeoNavLink as SeoNavLink_3d7aee1cd51fbf4662c25c06ed93689b } from '@ship
 import { FormsNavLink as FormsNavLink_f52755bbcfa6884da04ddae9eba88746 } from '@/forms/admin/FormsNavLink'
 import { SocialsDashboardWidget as SocialsDashboardWidget_6f75135b89b4101eea84a09400aa6a84 } from '@shipment/payload-plugin-socials/client'
 import { SocialsNavLink as SocialsNavLink_6f75135b89b4101eea84a09400aa6a84 } from '@shipment/payload-plugin-socials/client'
-import { FolderIcon as FolderIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { HierarchySidebarTabServer as HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
-import { TagIcon as TagIcon_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { AssistantView as AssistantView_db3be32a3081dbc33f8ab1f285773e4c } from '@shipment/payload-plugin-assistant/admin/AssistantView'
 import { SeoView as SeoView_566a4016f5c99fe9afdd1f55ba9890f7 } from '@shipment/payload-seo-analyzer/views'
 import { SitemapAuditView as SitemapAuditView_566a4016f5c99fe9afdd1f55ba9890f7 } from '@shipment/payload-seo-analyzer/views'
@@ -89,6 +92,8 @@ export const importMap = {
   "@payloadcms/ui#NullField": NullField_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/ui/rsc#HierarchyField": HierarchyField_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#HierarchyButton": HierarchyButton_ab83ff7e88da8d3530831f296ec4756a,
+  "@payloadcms/ui#FolderIcon": FolderIcon_3817bf644402e67bfe6577f60ef982de,
+  "@payloadcms/ui#TagIcon": TagIcon_3817bf644402e67bfe6577f60ef982de,
   "@shipment/payload-plugin-socials/client#SocialTemplateFieldBuilder": SocialTemplateFieldBuilder_6f75135b89b4101eea84a09400aa6a84,
   "@payloadcms/ui#LLMInstructionsDescription": LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/richtext-lexical/client#StrikethroughFeatureClient": StrikethroughFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
@@ -101,9 +106,7 @@ export const importMap = {
   "@/forms/admin/FormsNavLink#FormsNavLink": FormsNavLink_f52755bbcfa6884da04ddae9eba88746,
   "@shipment/payload-plugin-socials/client#SocialsDashboardWidget": SocialsDashboardWidget_6f75135b89b4101eea84a09400aa6a84,
   "@shipment/payload-plugin-socials/client#SocialsNavLink": SocialsNavLink_6f75135b89b4101eea84a09400aa6a84,
-  "@payloadcms/ui#FolderIcon": FolderIcon_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/ui/rsc#HierarchySidebarTabServer": HierarchySidebarTabServer_ab83ff7e88da8d3530831f296ec4756a,
-  "@payloadcms/ui#TagIcon": TagIcon_3817bf644402e67bfe6577f60ef982de,
   "@shipment/payload-plugin-assistant/admin/AssistantView#AssistantView": AssistantView_db3be32a3081dbc33f8ab1f285773e4c,
   "@shipment/payload-seo-analyzer/views#SeoView": SeoView_566a4016f5c99fe9afdd1f55ba9890f7,
   "@shipment/payload-seo-analyzer/views#SitemapAuditView": SitemapAuditView_566a4016f5c99fe9afdd1f55ba9890f7,

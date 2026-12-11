@@ -7,24 +7,24 @@ catalog:
   # Versions shared by apps/web and packages/*. Payload's packages must move in lockstep,
   # and payload / @payloadcms/ui must resolve to ONE copy (pnpm keys them by their
   # react and typescript peers), so these live here and every package uses `catalog:`.
-  '@payloadcms/db-d1-sqlite': 4.0.0-beta.12
+  '@payloadcms/db-d1-sqlite': 4.0.0-beta.14
   # In-memory SQLite for the onpage plugin's integration tests (packages/onpage).
-  '@payloadcms/db-sqlite': 4.0.0-beta.12
+  '@payloadcms/db-sqlite': 4.0.0-beta.14
   # Email over Resend's HTTP API (apps/web/src/email.ts), when RESEND_API_KEY is set.
-  '@payloadcms/email-resend': 4.0.0-beta.12
-  '@payloadcms/graphql': 4.0.0-beta.12
-  '@payloadcms/live-preview-react': 4.0.0-beta.12
+  '@payloadcms/email-resend': 4.0.0-beta.14
+  '@payloadcms/graphql': 4.0.0-beta.14
+  '@payloadcms/live-preview-react': 4.0.0-beta.14
   # MCP server at /api/mcp, with its built-in OAuth server (apps/web, the assistant's ./mcp entry).
-  '@payloadcms/plugin-mcp': 4.0.0-beta.12
-  '@payloadcms/plugin-seo': 4.0.0-beta.12
-  '@payloadcms/richtext-lexical': 4.0.0-beta.12
-  '@payloadcms/storage-r2': 4.0.0-beta.12
-  '@payloadcms/tanstack-start': 4.0.0-beta.12
-  '@payloadcms/translations': 4.0.0-beta.12
-  '@payloadcms/ui': 4.0.0-beta.12
+  '@payloadcms/plugin-mcp': 4.0.0-beta.14
+  '@payloadcms/plugin-seo': 4.0.0-beta.14
+  '@payloadcms/richtext-lexical': 4.0.0-beta.14
+  '@payloadcms/storage-r2': 4.0.0-beta.14
+  '@payloadcms/tanstack-start': 4.0.0-beta.14
+  '@payloadcms/translations': 4.0.0-beta.14
+  '@payloadcms/ui': 4.0.0-beta.14
   '@types/react': 19.3.0
   '@types/react-dom': 19.3.0
-  'payload': 4.0.0-beta.12
+  'payload': 4.0.0-beta.14
   'react': 19.3.1
   'react-dom': 19.3.1
   'typescript': 6.0.3
@@ -50,22 +50,22 @@ allowBuilds:
   unrs-resolver: true
   workerd: true
 minimumReleaseAgeExclude:
-  - '@payloadcms/db-d1-sqlite@4.0.0-beta.12'
-  - '@payloadcms/db-sqlite@4.0.0-beta.12'
-  - '@payloadcms/drizzle@4.0.0-beta.12'
-  - '@payloadcms/email-resend@4.0.0-beta.12'
-  - '@payloadcms/graphql@4.0.0-beta.12'
-  - '@payloadcms/richtext-lexical@4.0.0-beta.12'
-  - '@payloadcms/tanstack-start@4.0.0-beta.12'
-  - '@payloadcms/translations@4.0.0-beta.12'
-  - '@payloadcms/ui@4.0.0-beta.12'
-  - payload@4.0.0-beta.12
-  - '@payloadcms/plugin-cloud-storage@4.0.0-beta.12'
-  - '@payloadcms/storage-r2@4.0.0-beta.12'
-  - '@payloadcms/storage-s3@4.0.0-beta.12'
+  - '@payloadcms/db-d1-sqlite@4.0.0-beta.14'
+  - '@payloadcms/db-sqlite@4.0.0-beta.14'
+  - '@payloadcms/drizzle@4.0.0-beta.14'
+  - '@payloadcms/email-resend@4.0.0-beta.14'
+  - '@payloadcms/graphql@4.0.0-beta.14'
+  - '@payloadcms/richtext-lexical@4.0.0-beta.14'
+  - '@payloadcms/tanstack-start@4.0.0-beta.14'
+  - '@payloadcms/translations@4.0.0-beta.14'
+  - '@payloadcms/ui@4.0.0-beta.14'
+  - payload@4.0.0-beta.14
+  - '@payloadcms/plugin-cloud-storage@4.0.0-beta.14'
+  - '@payloadcms/storage-r2@4.0.0-beta.14'
+  - '@payloadcms/storage-s3@4.0.0-beta.14'
   - miniflare@5.20261023.3-beta
   - wrangler@4.156.0
-  - '@payloadcms/plugin-seo@4.0.0-beta.12'
-  - '@payloadcms/plugin-mcp@4.0.0-beta.12'
-  - '@payloadcms/live-preview@4.0.0-beta.12'
-  - '@payloadcms/live-preview-react@4.0.0-beta.12'
+  - '@payloadcms/plugin-seo@4.0.0-beta.14'
+  - '@payloadcms/plugin-mcp@4.0.0-beta.14'
+  - '@payloadcms/live-preview@4.0.0-beta.14'
+  - '@payloadcms/live-preview-react@4.0.0-beta.14'
